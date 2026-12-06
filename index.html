@@ -215,15 +215,20 @@ button:focus-visible{outline:5px solid var(--white);outline-offset:4px;border-ra
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,5vmin,48px);
   padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-sizing:border-box}
 #games{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;align-items:center;gap:clamp(14px,4vmin,44px)}
-@media (min-aspect-ratio:3/2){#games{grid-template-columns:repeat(4,auto)}}
-.game-btn{--g:clamp(104px,min(40vw,29vh),260px);position:relative;width:var(--g);height:var(--g);border-radius:28%;border:7px solid var(--white);box-sizing:border-box;
+@media (min-aspect-ratio:3/2){#games{grid-template-columns:repeat(5,auto)}}
+.game-btn{--g:clamp(96px,min(40vw,23vh),240px);position:relative;width:var(--g);height:var(--g);border-radius:28%;border:7px solid var(--white);box-sizing:border-box;
   background:radial-gradient(circle at 32% 28%,var(--c2),var(--c1) 72%);box-shadow:0 10px 0 var(--shade);display:grid;place-items:center;overflow:hidden;transition:transform .15s}
 .game-btn:active{transform:scale(.94)}
 .game-btn:nth-child(1){animation:bob 3s ease-in-out infinite}
 .game-btn:nth-child(2){animation:bob 3s .5s ease-in-out infinite}
 .game-btn:nth-child(3){animation:bob 3s 1s ease-in-out infinite}
 .game-btn:nth-child(4){animation:bob 3s 1.5s ease-in-out infinite}
-@media (min-aspect-ratio:3/2){.game-btn{--g:clamp(96px,min(21vw,50vh),250px)}}
+.game-btn:nth-child(5){animation:bob 3s 2s ease-in-out infinite}
+#games .game-btn:last-child:nth-child(odd){grid-column:1/-1;justify-self:center}
+a.game-btn{text-decoration:none}
+.gi-spider{display:block;width:62%;height:auto}.gi-spider svg{display:block;width:100%;height:auto}
+@media (min-aspect-ratio:3/2){.game-btn{--g:clamp(86px,min(17vw,46vh),230px)}}
+@media (min-aspect-ratio:3/2){#games .game-btn:last-child:nth-child(odd){grid-column:auto}}
 .gi-puz{position:relative;font-size:calc(var(--g)*.56);line-height:1}
 .gi-puz b{position:absolute;inset:-6%;background:linear-gradient(90deg,transparent 48.5%,var(--white) 48.5% 51.5%,transparent 51.5%),linear-gradient(transparent 48.5%,var(--white) 48.5% 51.5%,transparent 51.5%)}
 .gi-badge{position:absolute;right:7%;bottom:7%;font-size:calc(var(--g)*.24);line-height:1;animation:wig 2.6s ease-in-out infinite}
@@ -360,6 +365,7 @@ button:focus-visible{outline:5px solid var(--white);outline-offset:4px;border-ra
     <button class="game-btn" id="goMemo" style="--c1:#7a55f0;--c2:#e3d6ff" aria-label="Memory des animaux"><span class="gi-cards"><span>🐼</span><span>🐼</span></span></button>
     <button class="game-btn" id="goPuz" style="--c1:#e8963c;--c2:#fff0c4" aria-label="Le petit puzzle"><span class="gi-puz">🦁<b></b></span><span class="gi-badge">🧩</span></button>
     <button class="game-btn" id="goCnt" style="--c1:#3fa9d9;--c2:#dff4ff" aria-label="Compter les bébés"><span class="gi-cnt"><span>🐥</span><span>🐥</span><span>🐥</span></span><span class="gi-hand">✋</span></button>
+    <a class="game-btn" id="goSpider" href="araignee/" style="--c1:#d81f2a;--c2:#ffb3b8" aria-label="Super Araignée"><span class="gi-spider"><svg viewBox="0 0 120 170" aria-label="Super Araignée">  <defs><radialGradient id="hubSpG" cx=".35" cy=".3"><stop offset="0" stop-color="#ff6b6b"></stop><stop offset="1" stop-color="#d81f2a"></stop></radialGradient>  <clipPath id="hubSpC"><circle cx="60" cy="52" r="38"></circle></clipPath></defs>  <rect x="41" y="118" width="16" height="36" rx="8" fill="#2f6fe0"></rect><rect x="63" y="118" width="16" height="36" rx="8" fill="#2f6fe0"></rect>  <rect x="37" y="146" width="22" height="16" rx="8" fill="#d81f2a"></rect><rect x="61" y="146" width="22" height="16" rx="8" fill="#d81f2a"></rect>  <g transform="rotate(28 30 94)"><rect x="23" y="92" width="14" height="32" rx="7" fill="#2f6fe0"></rect><circle cx="30" cy="125" r="8" fill="#d81f2a"></circle></g>  <rect x="33" y="84" width="54" height="46" rx="20" fill="url(#hubSpG)"></rect>  <path d="M33 104 Q33 84 46 84 L46 130 Q33 128 33 110Z M87 104 Q87 84 74 84 L74 130 Q87 128 87 110Z" fill="#2f6fe0"></path>  <g stroke="#1b1b2e" stroke-width="2" stroke-linecap="round"><path d="M60 100 l-9 -6 M60 100 l9 -6 M60 103 l-10 0 M60 103 l10 0 M60 106 l-9 6 M60 106 l9 6"></path></g>  <ellipse cx="60" cy="103" rx="3.5" ry="6" fill="#1b1b2e"></ellipse>  <g class="arm"><rect x="79" y="90" width="14" height="32" rx="7" fill="#2f6fe0"></rect><circle cx="86" cy="123" r="8" fill="#d81f2a"></circle><rect x="80" y="112" width="12" height="5" rx="2" fill="#c9d3e6"></rect></g>  <g stroke="#1b1b2e" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M44 18 Q36 4 28 6"></path><path d="M76 18 Q84 4 92 6"></path></g>  <circle cx="28" cy="6" r="5" fill="#ffcb3d" stroke="#1b1b2e" stroke-width="2.5"></circle><circle cx="92" cy="6" r="5" fill="#ffcb3d" stroke="#1b1b2e" stroke-width="2.5"></circle>  <circle cx="60" cy="52" r="38" fill="url(#hubSpG)"></circle>  <g clip-path="url(#hubSpC)"><path d="M16 36 Q60 22 104 36 L104 0 L16 0Z" fill="#2f6fe0"></path></g>  <g stroke="#fff" stroke-width="1.8" fill="none" opacity=".85" stroke-linecap="round"><path d="M60 14 V30 M60 22 L50 16 M60 22 L70 16 M53 27 Q60 30 67 27 M51 20 Q60 25 69 20"></path></g>  <circle cx="60" cy="52" r="38" fill="none" stroke="#9b1620" stroke-width="3"></circle>  <ellipse cx="44" cy="50" rx="12" ry="14" fill="#fff" stroke="#1b1b2e" stroke-width="4" transform="rotate(-12 44 50)"></ellipse><circle cx="46" cy="52" r="5.5" fill="#1b1b2e"></circle><circle cx="48" cy="49.5" r="2" fill="#fff"></circle>  <ellipse cx="76" cy="50" rx="12" ry="14" fill="#fff" stroke="#1b1b2e" stroke-width="4" transform="rotate(12 76 50)"></ellipse><circle cx="74" cy="52" r="5.5" fill="#1b1b2e"></circle><circle cx="76" cy="49.5" r="2" fill="#fff"></circle>  <path d="M49 70 Q60 82 71 70" stroke="#7a0f17" stroke-width="3.5" fill="#fff" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="36" cy="68" r="5" fill="#ff9aa2" opacity=".7"></circle><circle cx="84" cy="68" r="5" fill="#ff9aa2" opacity=".7"></circle>  <ellipse cx="32" cy="40" rx="5" ry="3" fill="#fff" opacity=".4" transform="rotate(-50 32 40)"></ellipse></svg></span></a>
   </div>
   <div class="home-bar">
     <button class="rbtn" id="soundHub" aria-label="Son">🔊</button>
@@ -1567,6 +1573,9 @@ document.addEventListener('contextmenu', e=>e.preventDefault());
 document.addEventListener('dblclick', e=>e.preventDefault());
 
 renderHome(); renderHub();
+// Retour depuis un jeu à part (Super Araignée) : on va directement au menu des jeux
+if(location.hash==='#jeux'){ $('#splash').hidden = true; goHub(); try{ history.replaceState(null,'',location.pathname); }catch(e){} }
+$('#goSpider').addEventListener('click', ()=>{ audio(); sfx.tap(); hush(); });
 })();
 </script>
 </body>
