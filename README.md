@@ -5,8 +5,8 @@ Une petite application de jeux pour les enfants de 4 ans, sans lecture : tout es
 ## Super Araignée
 
 - Un super-héros araignée (dessin original) lance sa toile sur des méchants rigolos : Robot Grognon, Lézard Chapardeur, Fantôme Farceur, Pieuvre Pirate. Ils sont emballés puis s'envolent avec un ballon, sans aucune violence.
-- **3 modes** (1, 2 ou 3 étoiles) : Facile, Moyen (les méchants vont plus vite, un gentil petit chat à ne pas attraper), Difficile (encore plus vite, deux méchants à la fois).
-- **3 niveaux** dans chaque mode : les fenêtres, le ciel, puis le grand méchant Docteur Orage qui devient un nuage gentil avec un arc-en-ciel.
+- **3 modes** (1, 2 ou 3 étoiles) : Facile, Moyen, Difficile. Les méchants vont de plus en plus vite et sont plus nombreux. Rio (le chien noir et blanc) et Moustache (le chat gris et blanc) passent parfois : il ne faut pas les attraper (aucune pénalité, la voix explique).
+- **5 niveaux** : les fenêtres, le ciel, la grande roue, les gâteaux volés par le Lézard, puis Docteur Orage : il faut toucher l'étoile qui brille à différents endroits du nuage pour l'emballer, et il devient un nuage gentil avec un arc-en-ciel.
 - Le bouton 👀 montre tous les personnages. Le jeu est dans `araignee/index.html` et reprend le prénom et le réglage du son du menu.
 
 ## Le petit puzzle

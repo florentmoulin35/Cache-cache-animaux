@@ -37,7 +37,7 @@ button:focus-visible{outline:5px solid #fff;outline-offset:4px;border-radius:999
 .heroBig{width:clamp(150px,34vmin,300px);position:relative;z-index:2;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 10px 0 rgba(0,0,0,.18))}
 @keyframes bob{50%{transform:translateY(-10px)}}
 .levels{display:flex;gap:clamp(12px,3vmin,30px);flex-wrap:wrap;justify-content:center;position:relative;z-index:2}
-.lv{--b:clamp(96px,19vmin,160px);width:var(--b);height:var(--b);border-radius:50%;border:6px solid #fff;box-shadow:0 8px 0 var(--shade);
+.lv{--b:clamp(78px,16vmin,140px);width:var(--b);height:var(--b);border-radius:50%;border:6px solid #fff;box-shadow:0 8px 0 var(--shade);
   display:grid;place-items:center;position:relative;transition:transform .12s;background:radial-gradient(circle at 32% 28%,var(--c2),var(--c1) 70%)}
 .lv:active{transform:scale(.94)}
 .lv svg{width:72%;height:72%}
@@ -52,6 +52,25 @@ button:focus-visible{outline:5px solid #fff;outline-offset:4px;border-radius:999
   font-size:clamp(16px,3.6vmin,26px);line-height:1;letter-spacing:-2px;padding:0 10px;opacity:.6;transition:transform .15s,opacity .15s}
 .md.on{opacity:1;border-color:#fff;transform:scale(1.1)}
 .friend .bob{animation:wave 1.2s ease-in-out infinite}
+.wheel,.stand{position:absolute;pointer-events:none;z-index:2;overflow:visible}
+.cab{position:absolute;left:0;top:0;z-index:4;border-radius:40% 40% 30% 30%;background:var(--cc);border:4px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.18);will-change:transform}
+.cab::before{content:"";position:absolute;left:50%;top:-14px;width:4px;height:14px;background:#fff;transform:translateX(-50%)}
+.cab .vil{position:absolute;inset:4%;width:auto;height:auto;transition:transform .3s cubic-bezier(.3,1.6,.6,1);animation:inflate2 .3s ease-out}
+.cab .vil.out{transform:scale(0)}
+@keyframes inflate2{from{transform:scale(0)}}
+.thief{position:absolute;top:13%;left:0;width:clamp(90px,22vmin,150px);height:clamp(90px,22vmin,150px);z-index:5;transition:left 1.4s ease-in-out}
+.thief.wrapped .net{opacity:1}
+.cake{width:clamp(70px,17vmin,120px);height:clamp(70px,17vmin,120px);z-index:6}
+.shop{position:absolute;right:3%;bottom:9%;width:clamp(90px,24vmin,170px);z-index:3;pointer-events:none}
+.spot{position:absolute;width:clamp(58px,14vmin,84px);height:clamp(58px,14vmin,84px);transform:translate(-50%,-50%);border-radius:50%;z-index:3;
+  background:radial-gradient(circle,#fff7c2 0%,rgba(255,215,60,.85) 45%,rgba(255,215,60,0) 72%);display:grid;place-items:center;animation:glow 1s ease-in-out infinite}
+.spot span{font-size:clamp(26px,6vmin,40px);line-height:1;pointer-events:none}
+.spot::after{content:"";position:absolute;inset:-8%;border-radius:50%;border:4px solid #fff;animation:ring 1.1s ease-out infinite;pointer-events:none}
+@keyframes glow{50%{transform:translate(-50%,-50%) scale(1.15)}}
+.patches{position:absolute;inset:0;pointer-events:none}
+.patch{position:absolute;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);animation:pop .4s}
+.patch svg{width:100%;height:100%;display:block}
+.card.pal{background:#e6fbe6}
 @keyframes wave{50%{transform:rotate(6deg)}}
 
 /* Jeu */
@@ -224,13 +243,31 @@ const VIL = [
     <ellipse cx="62" cy="48" rx="9" ry="8" fill="#1b1b2e"/><line x1="55" y1="42" x2="80" y2="34" stroke="#1b1b2e" stroke-width="3"/>
     <path d="M40 62 Q50 70 60 62" stroke="#c96a1e" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`}
 ];
-const CAT = {id:'chat', name:'Petit chat', friend:true, color:'#ffd36b', svg:()=>`<svg viewBox="0 0 100 100">
-    <path d="M24 40 L22 12 L44 28Z M76 40 L78 12 L56 28Z" fill="#ffc46b" stroke="#c98a2e" stroke-width="4" stroke-linejoin="round"/><path d="M27 34 L26 20 L37 29Z M73 34 L74 20 L63 29Z" fill="#ffb3c4"/>
-    <ellipse cx="50" cy="56" rx="34" ry="30" fill="#ffd38a" stroke="#c98a2e" stroke-width="4"/>
-    <circle cx="37" cy="52" r="6" fill="#1b1b2e"/><circle cx="63" cy="52" r="6" fill="#1b1b2e"/><circle cx="39" cy="50" r="2" fill="#fff"/><circle cx="65" cy="50" r="2" fill="#fff"/>
-    <path d="M46 63 L54 63 L50 68Z" fill="#ff8fa8"/><path d="M50 68 Q44 74 40 70 M50 68 Q56 74 60 70" stroke="#8a5a1e" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <g stroke="#8a5a1e" stroke-width="2" stroke-linecap="round"><path d="M24 62 L8 58 M24 66 L8 70 M76 62 L92 58 M76 66 L92 70"/></g>
-    <circle cx="28" cy="68" r="6" fill="#ffb3c4" opacity=".7"/><circle cx="72" cy="68" r="6" fill="#ffb3c4" opacity=".7"/></svg>`};
+const FRIENDS = {
+  moustache:{id:'moustache', name:'Moustache', friend:true, color:'#c9ced8', line:'Miaou ! Je suis Moustache, le gentil chat gris et blanc. Il ne faut pas m’attraper !',
+    oops:()=>pick(['Miaou ! C’est Moustache, le gentil chat ! On ne l’attrape pas !','Oh, c’est Moustache ! Il est gentil, laisse-le !']), svg:()=>`<svg viewBox="0 0 100 100">
+    <path d="M22 42 L20 10 L44 28Z M78 42 L80 10 L56 28Z" fill="#9aa0ad" stroke="#5d6370" stroke-width="4" stroke-linejoin="round"/><path d="M26 34 L25 18 L37 28Z M74 34 L75 18 L63 28Z" fill="#ffc2cf"/>
+    <ellipse cx="50" cy="56" rx="35" ry="31" fill="#a7adba" stroke="#5d6370" stroke-width="4"/>
+    <path d="M50 30 L44 44 L56 44Z" fill="#fff" opacity=".9"/><ellipse cx="50" cy="70" rx="22" ry="16" fill="#fff"/>
+    <ellipse cx="36" cy="52" rx="7" ry="8" fill="#7ed37a"/><ellipse cx="64" cy="52" rx="7" ry="8" fill="#7ed37a"/><ellipse cx="36" cy="53" rx="3" ry="6" fill="#1b1b2e"/><ellipse cx="64" cy="53" rx="3" ry="6" fill="#1b1b2e"/>
+    <circle cx="38" cy="50" r="1.8" fill="#fff"/><circle cx="66" cy="50" r="1.8" fill="#fff"/>
+    <path d="M46 64 L54 64 L50 69Z" fill="#ff8fa8"/><path d="M50 69 Q45 75 41 71 M50 69 Q55 75 59 71" stroke="#5d6370" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <g stroke="#3d4250" stroke-width="2" stroke-linecap="round"><path d="M40 67 L6 60 M40 70 L6 72 M40 73 L10 82 M60 67 L94 60 M60 70 L94 72 M60 73 L90 82"/></g></svg>`},
+  rio:{id:'rio', name:'Rio', friend:true, color:'#f4f4f4', line:'Ouaf ! Je suis Rio, le gentil chien noir et blanc. Il ne faut pas m’attraper !',
+    oops:()=>pick(['Ouaf ouaf ! C’est Rio, le gentil chien ! On ne l’attrape pas !','Oh, c’est Rio ! Il est gentil, laisse-le !']), svg:()=>`<svg viewBox="0 0 100 100">
+    <path d="M24 26 Q6 30 10 62 Q20 66 26 52Z" fill="#1f1f2a"/><path d="M76 26 Q94 30 90 62 Q80 66 74 52Z" fill="#1f1f2a"/>
+    <ellipse cx="50" cy="52" rx="30" ry="32" fill="#fff" stroke="#1f1f2a" stroke-width="4"/>
+    <path d="M28 34 Q34 20 48 24 Q46 44 34 48 Q26 44 28 34Z" fill="#1f1f2a"/>
+    <circle cx="38" cy="44" r="6" fill="#fff"/><circle cx="38" cy="45" r="4" fill="#1b1b2e"/><circle cx="62" cy="44" r="6" fill="#1b1b2e"/><circle cx="39.5" cy="43" r="1.5" fill="#fff"/><circle cx="63.5" cy="42.5" r="1.8" fill="#fff"/>
+    <ellipse cx="50" cy="66" rx="15" ry="11" fill="#f1f1f4"/><ellipse cx="50" cy="60" rx="7" ry="5" fill="#1f1f2a"/>
+    <path d="M50 65 V70 M42 70 Q50 76 58 70" stroke="#1f1f2a" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M46 72 Q50 84 54 72Z" fill="#ff8fa8"/>
+    <path d="M28 82 Q50 92 72 82" stroke="#e8343c" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="50" cy="89" r="5" fill="#ffcb3d" stroke="#c79400" stroke-width="2"/></svg>`}
+};
+const CAKES = [
+  {id:'cookie', name:'Cookie', color:'#d99a4e', svg:()=>`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#e0a65c" stroke="#9a6326" stroke-width="5"/><circle cx="36" cy="38" r="6" fill="#5b3412"/><circle cx="60" cy="34" r="5" fill="#5b3412"/><circle cx="64" cy="60" r="6" fill="#5b3412"/><circle cx="40" cy="64" r="5" fill="#5b3412"/><circle cx="52" cy="50" r="4" fill="#5b3412"/></svg>`},
+  {id:'cupcake', name:'Cupcake', color:'#ff9ec7', svg:()=>`<svg viewBox="0 0 100 100"><path d="M24 52 L32 90 H68 L76 52Z" fill="#7ec8ff" stroke="#3b7fb8" stroke-width="4" stroke-linejoin="round"/><path d="M40 56 L42 88 M58 56 L56 88" stroke="#3b7fb8" stroke-width="3"/><path d="M20 54 Q16 34 34 32 Q38 14 54 18 Q72 16 72 32 Q86 36 80 54Z" fill="#ffb3d6" stroke="#e0559a" stroke-width="4"/><circle cx="54" cy="12" r="7" fill="#ff3b5c"/><circle cx="40" cy="38" r="2.5" fill="#fff"/><circle cx="58" cy="30" r="2.5" fill="#ffe066"/><circle cx="66" cy="44" r="2.5" fill="#7bd36b"/></svg>`},
+  {id:'donut', name:'Beignet', color:'#ffb3d6', svg:()=>`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#e0a65c" stroke="#9a6326" stroke-width="4"/><path d="M14 48 Q16 16 50 14 Q84 16 86 48 Q80 60 70 52 Q62 64 52 56 Q42 66 32 56 Q22 62 14 48Z" fill="#ff9ec7"/><circle cx="50" cy="50" r="12" fill="#5b56b8" stroke="#9a6326" stroke-width="4"/><g stroke-width="4" stroke-linecap="round"><path d="M30 30 l5 3" stroke="#fff"/><path d="M62 24 l4 -3" stroke="#ffe066"/><path d="M72 40 l3 4" stroke="#7ec8ff"/><path d="M40 22 l-3 4" stroke="#7bd36b"/></g></svg>`}
+];
 const BOSS = {id:'orage', name:'Docteur Orage', line:'Ha ha ! Je vais faire pleuvoir sur toute la ville !', svg:(nice)=>`<svg viewBox="0 0 200 150">
     ${nice?'':'<path d="M92 112 L80 140 L96 134 L88 150 L112 122 L96 126 L104 112Z" fill="#ffd23d" stroke="#c79400" stroke-width="3" stroke-linejoin="round"/>'}
     <path d="M40 112 Q8 112 12 84 Q14 60 42 62 Q44 26 82 26 Q106 6 130 28 Q170 22 172 60 Q196 66 190 92 Q186 114 158 112Z" fill="${nice?'#fff':'#6d6f8c'}" stroke="${nice?'#a8b6d6':'#3d3f5c'}" stroke-width="5"/>
@@ -245,7 +282,9 @@ const BALLOON = `<svg class="balloon" viewBox="0 0 40 70"><path d="M20 44 Q16 56
 const ICONS = {
   1:`<svg viewBox="0 0 100 100"><rect x="14" y="10" width="72" height="84" rx="10" fill="#d06a55" stroke="#fff" stroke-width="5"/><rect x="26" y="24" width="20" height="24" rx="4" fill="#ffe58f"/><rect x="54" y="24" width="20" height="24" rx="4" fill="#ffe58f"/><rect x="26" y="58" width="20" height="24" rx="4" fill="#ffe58f"/><rect x="54" y="58" width="20" height="24" rx="4" fill="#9fb3c8"/><circle cx="60" cy="68" r="3" fill="#1b1b2e"/><circle cx="68" cy="68" r="3" fill="#1b1b2e"/></svg>`,
   2:`<svg viewBox="0 0 100 100"><circle cx="72" cy="28" r="12" fill="#fff6c9"/>${VIL[2].svg().replace('<svg viewBox="0 0 100 100">','<g transform="translate(12 22) scale(.7)">').replace('</svg>','</g>')}</svg>`,
-  3:BOSS.svg(false).replace('viewBox="0 0 200 150"','viewBox="0 -20 200 190"')
+  3:`<svg viewBox="-60 -60 120 120"><g stroke="#ffe3f1" stroke-width="4">${[0,45,90,135].map(a=>`<line x1="${-42*Math.cos(a*Math.PI/180)}" y1="${-42*Math.sin(a*Math.PI/180)}" x2="${42*Math.cos(a*Math.PI/180)}" y2="${42*Math.sin(a*Math.PI/180)}"/>`).join('')}</g><circle r="42" fill="none" stroke="#fff" stroke-width="6"/>${[0,90,180,270].map((a,i)=>`<rect x="${42*Math.cos(a*Math.PI/180)-10}" y="${42*Math.sin(a*Math.PI/180)-6}" width="20" height="18" rx="6" fill="${['#7ec8ff','#ffd36b','#9be38a','#c7a8ff'][i]}" stroke="#fff" stroke-width="3"/>`).join('')}<circle r="7" fill="#ffcb3d"/></svg>`,
+  4:CAKES[1].svg(),
+  5:BOSS.svg(false).replace('viewBox="0 0 200 150"','viewBox="0 -20 200 190"')
 };
 
 /* ---------- Sons et voix ---------- */
@@ -302,14 +341,18 @@ function skyline(el){
 $('#heroBig').innerHTML = heroSVG(); $('#hero').innerHTML = heroSVG(); $('#winHero').innerHTML = heroSVG().replace('<svg','<svg class="h"');
 
 /* ---------- Menu ---------- */
-const LV = {1:{c1:'#d06a55',c2:'#ffb199',goal:5,say:'Les méchants se cachent dans les fenêtres ! Touche-les pour lancer ta toile !'},
-            2:{c1:'#5b56b8',c2:'#b7b3ff',goal:5,say:'Les méchants volent dans le ciel ! Attrape-les avec ta toile !'},
-            3:{c1:'#4d4f6e',c2:'#a9abc9',goal:6,say:'Oh non ! Docteur Orage veut faire pleuvoir sur la ville ! Lance ta toile plein de fois !'}};
+const LV = {1:{c1:'#d06a55',c2:'#ffb199',say:'Les méchants se cachent dans les fenêtres ! Touche-les pour lancer ta toile !'},
+            2:{c1:'#5b56b8',c2:'#b7b3ff',say:'Les méchants volent dans le ciel ! Attrape-les avec ta toile !'},
+            3:{c1:'#e0559a',c2:'#ffc2e0',say:'Les méchants font de la grande roue ! Attrape-les quand ils passent !'},
+            4:{c1:'#c9863a',c2:'#ffe0a8',say:'Le Lézard Chapardeur lance les gâteaux ! Rattrape-les avec ta toile !'},
+            5:{c1:'#4d4f6e',c2:'#a9abc9',say:'Oh non ! Docteur Orage veut faire pleuvoir sur la ville ! Touche l’étoile qui brille pour l’emballer !'}};
+const NLV = 5;
+// Modes décalés à la demande de Flo : l'ancien Moyen devient Facile, l'ancien Difficile devient Moyen, et un nouveau Difficile.
 const MODES = {
-  1:{c:'#7bd36b', say:'Facile !', stay:4200, goal:[5,5,6], fly:[9000,11000], maxFly:2, move:3000, cat:0, twin:false},
-  2:{c:'#ffb347', say:'Moyen ! Attention, ne prends pas le petit chat !', stay:2900, goal:[7,7,9], fly:[6500,8000], maxFly:3, move:2200, cat:.25, twin:false},
-  3:{c:'#ff6b6b', say:'Difficile ! Les méchants vont très vite !', stay:2200, goal:[10,10,12], fly:[4800,6000], maxFly:3, move:1500, cat:.3, twin:true}};
-const SKEY='super-araignee-v1';
+  1:{c:'#7bd36b', say:'Facile ! Attention, ne prends pas Moustache le chat !', stay:2900, goal:[7,7,7,8,5], fly:[6500,8000], maxFly:3, move:2200, friend:.22, friends:['moustache'], twin:false, wheel:20000, cab:2, fall:5600, throw:2300, hop:0},
+  2:{c:'#ffb347', say:'Moyen ! Ne prends pas Rio le chien, ni Moustache le chat !', stay:2200, goal:[10,10,9,10,7], fly:[4800,6000], maxFly:3, move:1500, friend:.28, friends:['moustache','rio'], twin:true, wheel:15000, cab:3, fall:4400, throw:1700, hop:0},
+  3:{c:'#ff6b6b', say:'Difficile ! Ça va très vite ! Et attention à Rio et Moustache !', stay:1600, goal:[12,12,11,12,9], fly:[3600,4600], maxFly:4, move:1100, friend:.38, friends:['moustache','rio'], twin:true, wheel:10500, cab:4, fall:3300, throw:1200, hop:2600}};
+const SKEY='super-araignee-v2';
 const P = (()=>{ try{ return Object.assign({mode:1,done:{}}, JSON.parse(localStorage.getItem(SKEY))||{}); }catch(e){ return {mode:1,done:{}}; } })();
 const saveP = ()=>{ try{ localStorage.setItem(SKEY, JSON.stringify(P)); }catch(e){} };
 const HUB = (()=>{ try{ return JSON.parse(localStorage.getItem('cache-cache-animaux-v1'))||{}; }catch(e){ return {}; } })();
@@ -319,7 +362,7 @@ const MD = ()=> MODES[P.mode]||MODES[1];
 function menu(){
   $('#modes').innerHTML = [1,2,3].map(m=>`<button class="md ${P.mode===m?'on':''}" data-m="${m}" style="--c:${MODES[m].c}" aria-label="${['Facile','Moyen','Difficile'][m-1]}">${'⭐'.repeat(m)}</button>`).join('');
   const done = P.done[P.mode]||{};
-  $('#levels').innerHTML = [1,2,3].map(n=>`<button class="lv" data-n="${n}" style="--c1:${LV[n].c1};--c2:${LV[n].c2}" aria-label="Niveau ${n}">${ICONS[n]}<b>${n}</b>${done[n]?'<span class="done">⭐</span>':''}</button>`).join('');
+  $('#levels').innerHTML = Array.from({length:NLV},(_,k)=>k+1).map(n=>`<button class="lv" data-n="${n}" style="--c1:${LV[n].c1};--c2:${LV[n].c2}" aria-label="Niveau ${n}">${ICONS[n]}<b>${n}</b>${done[n]?'<span class="done">⭐</span>':''}</button>`).join('');
   show('menu');
 }
 function show(id){ ['menu','play','gal'].forEach(s=>$('#'+s).hidden = s!==id); $('#win').hidden=true; }
@@ -330,8 +373,8 @@ $('#heroBig').style.pointerEvents='auto';
 
 /* ---------- Galerie ---------- */
 $('#galBtn').onclick = ()=>{
-  const all=[{id:'hero',name:'Super Araignée',line:'Je suis Super Araignée ! Je lance des toiles pour attraper les méchants !',svg:heroSVG}, ...VIL, {...BOSS,svg:()=>BOSS.svg(false)}, {id:'gentil',name:'Nuage gentil',line:'Merci Super Araignée ! Maintenant je suis gentil !',svg:()=>BOSS.svg(true)}];
-  $('#cards').innerHTML = all.map((v,i)=>`<button class="card ${v.id==='hero'?'hero':''}" data-i="${i}">${v.svg()}<span>${v.name}</span></button>`).join('');
+  const all=[{id:'hero',name:'Super Araignée',line:'Je suis Super Araignée ! Je lance des toiles pour attraper les méchants !',svg:heroSVG}, ...VIL, {...BOSS,svg:()=>BOSS.svg(false)}, {id:'gentil',name:'Nuage gentil',line:'Merci Super Araignée ! Maintenant je suis gentil !',svg:()=>BOSS.svg(true)}, FRIENDS.moustache, FRIENDS.rio];
+  $('#cards').innerHTML = all.map((v,i)=>`<button class="card ${v.id==='hero'?'hero':''} ${v.friend?'pal':''}" data-i="${i}">${v.svg()}<span>${v.name}</span></button>`).join('');
   $('#cards').onclick = e=>{ const c=e.target.closest('.card'); if(!c) return; const v=all[+c.dataset.i]; sfx.pop(); say(v.name+' ! '+v.line); c.animate([{transform:'rotate(0)'},{transform:'rotate(-6deg) scale(1.05)'},{transform:'rotate(6deg) scale(1.05)'},{transform:'rotate(0)'}],{duration:500}); };
   show('gal'); say('Voici les personnages ! Touche-les pour les entendre.');
 };
@@ -339,42 +382,46 @@ $('#galBack').onclick = menu;
 
 /* ---------- Jeu ---------- */
 let G = null;
+const isFriend = el => el.classList.contains('friend');
+function pickChar(){ const m=MD(); return Math.random()<m.friend ? FRIENDS[pick(m.friends)] : pick(VIL); }
 function start(n){
   stop(); show('play'); audio();
-  G = {n, goal:MD().goal[n-1], got:0, pend:0, timers:[], live:true, last:Date.now(), hinted:false};
-  $('#slots').style.setProperty('--s', Math.max(22, Math.min(54, (innerWidth-130)/G.goal - 8))+'px');
+  G = {n, goal:MD().goal[n-1], got:0, pend:0, timers:[], live:true, last:Date.now(), saidT:0};
+  $('#slots').style.setProperty('--s', Math.max(20, Math.min(54, (innerWidth-130)/G.goal - 8))+'px');
   $('#slots').innerHTML = Array.from({length:G.goal},()=>'<div class="slot"></div>').join('');
   $('#field').innerHTML=''; $('#webs').innerHTML=''; $('#city').hidden = n!==1; $('#sk2').hidden = n===1;
   say(LV[n].say);
   if(n===1){ $('#city').innerHTML = '<div class="bld">'+'<div class="win"></div>'.repeat(6)+'</div><div class="bld">'+'<div class="win"></div>'.repeat(6)+'</div>'; later(popWindow,2600); if(MD().twin) later(popWindow,3600); }
-  if(n===2){ later(spawnFlyer,2600); later(spawnFlyer,5000); if(MD().maxFly>2) later(spawnFlyer,7000); }
-  if(n===3){ later(spawnBoss,600); }
+  if(n===2){ later(spawnFlyer,2600); later(spawnFlyer,4200); if(MD().maxFly>2) later(spawnFlyer,5800); if(MD().maxFly>3) later(spawnFlyer,7000); }
+  if(n===3){ buildWheel(); }
+  if(n===4){ buildCakes(); }
+  if(n===5){ later(spawnBoss,600); }
   G.idle = setInterval(idleCheck,1000);
 }
 function later(f,ms){ const g=G; const t=setTimeout(()=>{ if(G===g&&g.live) f(); },ms); G.timers.push(t); }
-function stop(){ if(!G) return; G.live=false; G.timers.forEach(clearTimeout); clearInterval(G.idle); G=null;
+function stop(){ if(!G) return; G.live=false; G.timers.forEach(clearTimeout); clearInterval(G.idle); cancelAnimationFrame(G.raf); G=null;
   clearTimeout(sayT); try{ speechSynthesis.cancel(); }catch(e){}
   $('#field').innerHTML=''; $('#webs').innerHTML=''; document.querySelectorAll('body > .vil, .spark').forEach(e=>e.remove()); }
 function idleCheck(){
-  if(!G||!G.live) return;
-  const v=[...document.querySelectorAll('#field .vil:not(.wrapped):not(.friend), .win .vil.up:not(.wrapped):not(.friend)')][0];
-  if(Date.now()-G.last>7000 && v && !v.classList.contains('hint')){ v.classList.add('hint'); say(pick(['Touche le méchant !','Il est là ! Touche-le !'])); G.last=Date.now()-3000; }
+  if(!G||!G.live||Date.now()-G.last<7000) return;
+  const t = G.n===5 ? document.querySelector('#field .spot') : [...document.querySelectorAll('#field .vil:not(.wrapped):not(.friend):not(.boss), .win .vil.up:not(.wrapped):not(.friend)')][0];
+  if(t && !t.classList.contains('hint')){ t.classList.add('hint'); say(G.n===5?'Touche l’étoile qui brille !':G.n===4?'Attrape les gâteaux !':pick(['Touche le méchant !','Il est là ! Touche-le !'])); G.last=Date.now()-3000; }
 }
-function vilEl(v){ const d=document.createElement('button'); d.className='vil'+(v.friend?' friend':''); d.innerHTML=`<div class="bob">${v.svg()}</div>${NET}`; d.dataset.id=v.id; d.setAttribute('aria-label',v.name); return d; }
+function vilEl(v){ const d=document.createElement('button'); d.className='vil'+(v.friend?' friend':''); d.innerHTML=`<div class="bob">${v.svg()}</div>${NET}`; d.dataset.id=v.id; d._def=v; d.setAttribute('aria-label',v.name); return d; }
 
 // Niveau 1 : fenêtres
 let lastWin=-1;
 function popWindow(){
   const wins=[...document.querySelectorAll('.win')].map((w,k)=>[w,k]).filter(([w,k])=>!w.querySelector('.vil')&&k!==lastWin);
   const [w,i]=pick(wins); lastWin=i;
-  const v=Math.random()<MD().cat?CAT:pick(VIL), el=vilEl(v); w.appendChild(el);
+  const v=pickChar(), el=vilEl(v); w.appendChild(el);
   requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('up'))); sfx.pop();
-  later(()=>{ if(!el._hit){ el.classList.remove('up'); later(()=>{ el.remove(); popWindow(); },450); } }, v.friend?Math.max(2600,MD().stay):MD().stay);
+  later(()=>{ if(!el._hit){ el.classList.remove('up'); later(()=>{ el.remove(); popWindow(); },450); } }, v.friend?Math.max(2400,MD().stay):MD().stay);
 }
 // Niveau 2 : dans le ciel
 function spawnFlyer(){
   if(document.querySelectorAll('#field .vil:not(.wrapped):not(.friend)').length >= Math.min(MD().maxFly, G.goal-G.got)) return;
-  const v=Math.random()<MD().cat?CAT:pick(VIL), el=vilEl(v), fromLeft=Math.random()<.5, W=innerWidth, H=innerHeight;
+  const v=pickChar(), el=vilEl(v), fromLeft=Math.random()<.5, W=innerWidth, H=innerHeight;
   el.classList.add('fly'); el.querySelector('.bob').insertAdjacentHTML('afterbegin',BALLOON.replace('class="balloon"','class="balloon" style="animation:none;bottom:80%;width:42%"').replace(/#2f6fe0/g,v.color));
   $('#field').appendChild(el);
   const size=el.offsetWidth, y=rnd(H*.16,H*.48), x0=fromLeft?-size:W, x1=fromLeft?W:-size;
@@ -383,15 +430,68 @@ function spawnFlyer(){
   el._anim=anim;
   anim.onfinish=()=>{ if(!el._hit){ el.remove(); if(G&&G.live) later(spawnFlyer,400); } };
 }
-// Niveau 3 : le grand méchant
+// Niveau 3 : la grande roue
+function buildWheel(){
+  const W=innerWidth, H=innerHeight, land=W>H;
+  const R=Math.min(W*(land?.26:.38), H*(land?.33:.27)), cx=land?W*.3:W/2, cy=land?H*.47:H*.4, N=8, cs=Math.max(64,R*.52);
+  const f=$('#field');
+  let spokes=''; for(let i=0;i<N;i++){ const a=i*2*Math.PI/N; spokes+=`<line x1="0" y1="0" x2="${100*Math.cos(a)}" y2="${100*Math.sin(a)}"/>`; }
+  f.insertAdjacentHTML('beforeend',`<svg class="stand" style="left:${cx-R}px;top:${cy}px;width:${2*R}px;height:${H-cy}px" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M100 0 L30 100 M100 0 L170 100" stroke="#f2f2ff" stroke-width="6"/></svg>
+    <svg class="wheel" style="left:${cx-R}px;top:${cy-R}px;width:${2*R}px;height:${2*R}px" viewBox="-104 -104 208 208"><g stroke="#ffe3f1" stroke-width="3">${spokes}</g>
+    <circle r="100" fill="none" stroke="#ff7ab6" stroke-width="7"/><circle r="70" fill="none" stroke="#ffb3d6" stroke-width="3"/><circle r="12" fill="#ffcb3d" stroke="#fff" stroke-width="3"/>
+    ${Array.from({length:24},(_,i)=>{const a=i*Math.PI/12;return `<circle cx="${100*Math.cos(a)}" cy="${100*Math.sin(a)}" r="3.5" fill="#fff6c9"/>`;}).join('')}</svg>`);
+  const cols=['#7ec8ff','#ffd36b','#9be38a','#ff9ec7','#c7a8ff','#ffb27a','#7fe0d6','#ff8a8a'];
+  G.cabs = Array.from({length:N},(_,i)=>{ const c=document.createElement('div'); c.className='cab'; c.style.cssText=`width:${cs}px;height:${cs}px;--cc:${cols[i]}`; f.appendChild(c); return c; });
+  const t0=performance.now(), g=G;
+  const loop=now=>{ if(G!==g||!g.live) return; const base=(now-t0)/MD().wheel*2*Math.PI;
+    g.cabs.forEach((c,i)=>{ const a=base+i*2*Math.PI/N; c.style.transform=`translate(${cx+R*Math.cos(a)-cs/2}px,${cy+R*Math.sin(a)-cs*.18}px)`; });
+    g.raf=requestAnimationFrame(loop); };
+  G.raf=requestAnimationFrame(loop);
+  later(fillCab,2200); for(let k=1;k<MD().cab;k++) later(fillCab,2200+k*1300);
+}
+function fillCab(){
+  const free=G.cabs.filter(c=>!c.querySelector('.vil')); if(!free.length) return later(fillCab,800);
+  const c=pick(free), v=pickChar(), el=vilEl(v); el.classList.add('incab'); c.appendChild(el); sfx.pop();
+  later(()=>{ if(!el._hit){ el.classList.add('out'); later(()=>{ el.remove(); fillCab(); },400); } }, MD().stay*1.8);
+}
+// Niveau 4 : les gâteaux volés
+function buildCakes(){
+  const f=$('#field'), liz=document.createElement('div'); liz.className='thief';
+  liz.innerHTML=`<div class="bob">${VIL[1].svg()}</div>${NET}`; f.appendChild(liz); G.liz=liz;
+  f.insertAdjacentHTML('beforeend',`<svg class="shop" viewBox="0 0 120 90"><rect x="6" y="30" width="108" height="56" rx="6" fill="#fff1d6" stroke="#c9863a" stroke-width="4"/>
+    <path d="M2 30 L14 8 H106 L118 30Z" fill="#ff8fa8"/><path d="M14 8 L20 30 M34 8 L36 30 M54 8 L52 30 M74 8 L70 30 M94 8 L86 30" stroke="#fff" stroke-width="6"/>
+    <rect x="44" y="52" width="32" height="34" rx="4" fill="#c9863a"/><circle cx="24" cy="58" r="9" fill="#d99a4e"/><circle cx="96" cy="58" r="9" fill="#ffb3c4"/></svg>`);
+  const W=innerWidth, g=G;
+  const move=()=>{ if(G!==g) return; liz.style.left=rnd(W*.05, W*.95-liz.offsetWidth)+'px'; later(move, MD().throw*1.4); };
+  liz.style.left=(W/2-liz.offsetWidth/2)+'px'; later(move,1500);
+  const thr=()=>{ if(G!==g) return; if(document.querySelectorAll('#field .cake:not(.wrapped)').length < 3 && G.got+G.pend<G.goal) throwCake(); later(thr, MD().throw); };
+  later(thr,2600);
+}
+function throwCake(){
+  const v=pick(CAKES), el=vilEl(v), r=G.liz.getBoundingClientRect(), H=innerHeight; el.classList.add('cake');
+  $('#field').appendChild(el); const s=el.offsetWidth, x=r.left+r.width/2-s/2+rnd(-30,30), y=r.top+r.height*.6;
+  el.style.left=x+'px'; el.style.top='0px'; sfx.pop();
+  const dx=rnd(-60,60);
+  el._anim=el.animate([{transform:`translate(0,${y}px) rotate(0)`},{transform:`translate(${dx}px,${H+s}px) rotate(${rnd(-200,200)}deg)`}],{duration:MD().fall*rnd(.9,1.1),easing:'cubic-bezier(.4,0,.8,.6)'});
+  el._anim.onfinish=()=>{ if(!el._hit) el.remove(); };
+  G.liz.animate([{transform:'scale(1)'},{transform:'scale(1.12) rotate(-6deg)'},{transform:'scale(1)'}],{duration:350});
+}
+// Niveau 5 : Docteur Orage, à toucher à plusieurs endroits
+const ANCH=[[20,62],[34,36],[54,24],[74,34],[88,62],[50,72],[30,54],[70,56],[62,44],[42,48]];
 function spawnBoss(){
   const el=document.createElement('button'); el.className='vil boss'; el.setAttribute('aria-label',BOSS.name);
-  el.innerHTML=`<div class="bob">${BOSS.svg(false)}</div>${NET}`; $('#field').appendChild(el); G.boss=el; G.hits=0;
+  el.innerHTML=`<div class="bob">${BOSS.svg(false)}</div><div class="patches"></div>`; $('#field').appendChild(el); G.boss=el; G.used=[];
   el.style.left=(innerWidth/2-el.offsetWidth/2)+'px'; el.style.top=(innerHeight*.12)+'px';
-  el.querySelector('.net').style.transition='opacity .3s';
-  say(BOSS.line,2600);
-  const move=()=>{ if(!G||G.boss!==el||G.got>=G.goal) return; const W=innerWidth-el.offsetWidth; el.style.left=rnd(0,Math.max(0,W))+'px'; el.style.top=(innerHeight*rnd(.1,.3))+'px'; later(move,MD().move); };
-  later(move,3200);
+  say(BOSS.line,3200);
+  const move=()=>{ if(!G||G.boss!==el||G.got>=G.goal) return; const W=innerWidth-el.offsetWidth; el.style.left=rnd(0,Math.max(0,W))+'px'; el.style.top=(innerHeight*rnd(.1,.28))+'px'; later(move,MD().move); };
+  later(move,3200); later(placeSpot,1400);
+}
+function placeSpot(){
+  const b=G.boss; if(!b||G.got>=G.goal) return; b.querySelector('.spot')?.remove();
+  let opts=ANCH.map((a,i)=>i).filter(i=>!G.used.includes(i)&&i!==G.lastSpot); if(!opts.length) opts=ANCH.map((a,i)=>i).filter(i=>i!==G.lastSpot);
+  const i=pick(opts); G.lastSpot=i; const s=document.createElement('div'); s.className='spot'; s.dataset.i=i;
+  s.style.left=ANCH[i][0]+'%'; s.style.top=ANCH[i][1]+'%'; s.innerHTML='<span>⭐</span>'; b.appendChild(s); sfx.pop();
+  if(MD().hop){ const k=G.got; later(()=>{ if(G.got===k && G.boss) placeSpot(); }, MD().hop); }
 }
 
 // Toile
@@ -415,54 +515,58 @@ function shoot(tx,ty){
 function sparks(x,y,n){ for(let i=0;i<n;i++){ const s=document.createElement('div'); s.className='spark'; s.textContent=pick(['⭐','✨','💫']);
   s.style.left=(x-17)+'px'; s.style.top=(y-17)+'px'; const a=Math.random()*6.28, d=rnd(60,140); s.style.setProperty('--dx',Math.cos(a)*d+'px'); s.style.setProperty('--dy',Math.sin(a)*d+'px');
   document.body.appendChild(s); setTimeout(()=>s.remove(),950); } }
+function sayOnce(t){ if(Date.now()-G.saidT>2500){ G.saidT=Date.now(); say(t); } }
 
 $('#play').addEventListener('pointerdown',e=>{
   if(!G||!G.live||e.target.closest('.top')) return;
   G.last=Date.now();
-  const v=e.target.closest('.vil');
-  // Une seule capture par méchant, et rien au-delà du but (les tapes rapides ne comptent pas deux fois)
-  if(v&&v.classList.contains('friend')){ shoot(e.clientX,e.clientY); sfx.boing(); say(pick(['Miaou ! C’est un gentil chat, on ne l’attrape pas !','Oh, c’est le petit chat ! Il est gentil !'])); v.animate([{transform:'scale(1)'},{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:400}); return; }
+  const spot=e.target.closest('.spot'), v=e.target.closest('.vil');
+  if(spot&&G.got+G.pend<G.goal){ const r=spot.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2; shoot(cx,cy); G.pend++; spot.remove();
+    const g=G; setTimeout(()=>{ if(G!==g||!g.live) return; g.pend--; hitBoss(+spot.dataset.i,cx,cy); },170); return; }
+  if(v&&v===G.boss){ shoot(e.clientX,e.clientY); if(G.got<G.goal) sayOnce(pick(['Ha ha, raté ! Touche l’étoile qui brille !','Pas là ! Cherche l’étoile !'])); return; }
+  if(v&&isFriend(v)){ shoot(e.clientX,e.clientY); sfx.boing(); sayOnce(v._def.oops()); v.animate([{transform:'scale(1)'},{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:400}); return; }
   if(!v||v._hit||G.got+G.pend>=G.goal){ shoot(e.clientX,e.clientY); return; }
   const r=v.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
-  shoot(cx,cy); G.pend++;
-  if(v!==G.boss) v._hit=true;
-  const g=G; setTimeout(()=>{ if(G!==g||!g.live) return; g.pend--; v===g.boss ? hitBoss(v,cx,cy) : catchVil(v,cx,cy); },170);
+  shoot(cx,cy); G.pend++; v._hit=true;
+  const g=G; setTimeout(()=>{ if(G!==g||!g.live) return; g.pend--; catchVil(v,cx,cy); },170);
 });
 function fillSlot(svg){ const s=document.querySelectorAll('.slot')[G.got-1]; if(s){ s.classList.add('on'); s.innerHTML=svg; } }
 function catchVil(v,cx,cy){
   if(!G) return; v.classList.remove('hint'); v.classList.add('wrapped'); G.got++; sfx.caught(); sparks(cx,cy,6);
-  const def=VIL.find(x=>x.id===v.dataset.id); fillSlot(def.svg());
-  if(v._anim){ const m=new DOMMatrix(getComputedStyle(v).transform); v._anim.cancel(); v.style.left=m.m41+'px'; }
-  say(G.got>=G.goal?'':pick(['Attrapé !',bravo()+' !','Hop, dans la toile !','Super !','Bien joué !']));
-  later(()=>{ v.insertAdjacentHTML('beforeend',BALLOON); if(v.parentElement.classList.contains('win')){ const r=v.getBoundingClientRect(); v.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;bottom:auto;transition:none`; document.body.appendChild(v); }
-    requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.add('away'))); later(()=>v.remove(),1800); },900);
-  if(G.got>=G.goal) return later(win,1600);
+  fillSlot(v._def.svg());
+  if(v._anim){ const m=new DOMMatrix(getComputedStyle(v).transform); v._anim.cancel(); v.style.left=(parseFloat(v.style.left)||0)+m.m41+'px'; v.style.top=(parseFloat(v.style.top)||0)+m.m42+'px'; }
+  const cake=v.classList.contains('cake');
+  say(G.got>=G.goal?'':cake?pick(['Gâteau sauvé !','Miam, rattrapé !','Hop, dans la toile !']):pick(['Attrapé !',bravo()+' !','Hop, dans la toile !','Super !','Bien joué !']));
+  later(()=>{ v.insertAdjacentHTML('beforeend',BALLOON); if(v.parentElement!==$('#field')){ const r=v.getBoundingClientRect(); v.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;bottom:auto;transition:none`; v.classList.remove('incab'); document.body.appendChild(v); }
+    requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.add('away'))); later(()=>v.remove(),1800); },cake?500:900);
+  if(G.got>=G.goal){ if(G.liz){ G.liz.classList.add('wrapped'); later(()=>say('Pardon ! Je rends tous les gâteaux !'),300); } return later(win,G.liz?3400:1600); }
   if(G.n===1) later(popWindow,1300);
   if(G.n===2){ later(spawnFlyer,1200); if(MD().maxFly>2) later(spawnFlyer,2400); }
+  if(G.n===3) later(fillCab,1000);
 }
-function hitBoss(v,cx,cy){
+function hitBoss(i,cx,cy){
   if(!G||G.got>=G.goal) return;
-  G.got++; v.classList.remove('hint','hit'); void v.offsetWidth; v.classList.add('hit'); sfx.grr(); sparks(cx,cy,4);
+  const v=G.boss; G.got++; G.used.push(i); v.classList.remove('hint','hit'); void v.offsetWidth; v.classList.add('hit'); sfx.grr(); sparks(cx,cy,4);
+  v.querySelector('.patches').insertAdjacentHTML('beforeend',`<div class="patch" style="left:${ANCH[i][0]}%;top:${ANCH[i][1]}%">${NET.replace('class="net"','')}</div>`);
   fillSlot('<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="#9aa6c8" stroke-width="2.5"/><path d="M4 20H36M20 4V36M9 9L31 31M31 9L9 31" stroke="#9aa6c8" stroke-width="2.5"/><circle cx="20" cy="20" r="8" fill="none" stroke="#9aa6c8" stroke-width="2.5"/></svg>');
-  v.querySelector('.net').style.opacity = G.got/G.goal;
   const lines=['Grrr ! Ça colle !','Oh ! Encore une toile !','Je ne peux plus bouger !','Arrête, ça chatouille !','Oh là là !'];
-  if(G.got<G.goal) return say(pick(lines));
+  if(G.got<G.goal){ say(pick(lines)); return later(placeSpot,650); }
   v.classList.add('wrapped'); v.style.transition='none'; sfx.caught();
   say('Je suis tout emballé ! D’accord, d’accord, je serai gentil !');
-  later(()=>{ v.querySelector('.bob').innerHTML=BOSS.svg(true); v.querySelector('.net').style.opacity=0; sfx.fanfare(); sparks(cx,cy,12);
+  later(()=>{ v.querySelector('.bob').innerHTML=BOSS.svg(true); v.querySelector('.patches').innerHTML=''; sfx.fanfare(); sparks(cx,cy,12);
     $('#field').insertAdjacentHTML('afterbegin',`<svg class="rainbow" viewBox="0 0 200 100">${['#ff5a5a','#ffa94d','#ffe066','#69db7c','#4dabf7','#9775fa'].map((c,i)=>`<path d="M${10+i*7} 100 A${90-i*7} ${90-i*7} 0 0 1 ${190-i*7} 100" stroke="${c}" stroke-width="7" fill="none"/>`).join('')}</svg>`);
     say('Merci Super Araignée ! Regarde, un arc-en-ciel !'); },2600);
   later(win,6200);
 }
 function win(){
   if(!G) return; G.live=false; (P.done[P.mode]=P.done[P.mode]||{})[G.n]=true; saveP(); $('#winT').textContent=bravo()+' !'; clearInterval(G.idle);
-  $('#wNext').hidden = G.n===3; $('#win').hidden=false; sfx.fanfare();
-  say(G.n===3?bravo()+' ! Tu as sauvé toute la ville ! Tu es un vrai super-héros !':bravo()+' ! Tous les méchants sont attrapés !',300);
+  $('#wNext').hidden = G.n===NLV; $('#win').hidden=false; sfx.fanfare();
+  say(G.n===NLV?bravo()+' ! Tu as sauvé toute la ville ! Tu es un vrai super-héros !':bravo()+(G.n===4?' ! Tous les gâteaux sont sauvés !':' ! Tous les méchants sont attrapés !'),300);
 }
 $('#home').onclick=()=>{ stop(); menu(); };
 $('#wHome').onclick=()=>{ stop(); menu(); };
 $('#wAgain').onclick=()=>start(G?G.n:1);
-$('#wNext').onclick=()=>start(Math.min(3,(G?G.n:1)+1));
+$('#wNext').onclick=()=>start(Math.min(NLV,(G?G.n:1)+1));
 menu();
 }
 </script>
